@@ -1,12 +1,32 @@
-# Using the workflow with Codex
+# How It Works
 
-Open this directory as the project root in a fresh Codex session. The root AGENTS.md enables the workflow here. Work normally. Codex reads the writing rules directly before behavior changes.
+A simple convention for keeping a plain-English description of your software up to date as you build it with any coding agent.
 
-## Enable another project once
+When you change how a feature works, the agent updates its description alongside the code. A reviewer can read the change in ordinary language. Someone else can take just the [`how-it-works/` folder](how-it-works/README.md) and ask a different agent to rebuild the product.
 
-1. Check the instructions Codex already loads for that project, including inherited instructions and any AGENTS.override.md. Skip setup if this workflow is already active.
-2. Copy the marked block from [AGENTS.md](AGENTS.md) into the effective project instructions, keeping existing text. Create AGENTS.md at the project root if needed.
-3. If the project lacks local rules, set the last line inside the block to the absolute, readable path of this tool's [seed rules](how-it-works/INSTRUCTIONS.md). The first product change makes an independent copy. You can then reset the seed path to the relative default.
-4. Start a fresh session at the project root. Confirm the block is in scope and fits within the configured instruction budget. Local rule edits apply on the next read.
+## What's in the folder?
 
-To disable, remove only the marked block. To rebuild the integration from scratch, copy only [how-it-works/](how-it-works/README.md) to a clean project and ask Codex to build the tool described there.
+Only two Markdown files are required.
+
+- **[README.md](how-it-works/README.md)** explains what the product does and where to find each part.
+- **[INSTRUCTIONS.md](how-it-works/INSTRUCTIONS.md)** tells an agent how to read, rebuild and maintain the description.
+
+A small product can fit in those two files. As it grows, the agent can split topics into files and folders. A feature, theme or other reusable part can carry its own complete description under `includes/`.
+
+The description preserves behavior, design decisions and important edge cases. The person rebuilding it can choose the technology.
+
+## Use it on your project
+
+Give your coding agent access to [the writing rules](how-it-works/INSTRUCTIONS.md) and ask it to set up the workflow once.
+
+> Set up How It Works in this project. Use these rules to describe this product. Preserve my existing project instructions and make the workflow automatic in future sessions.
+
+The agent should use whichever project instructions or automation your environment supports. Once enabled, work normally. Changes to behavior and their descriptions belong in the same commit. Without version control, the agent saves the files locally.
+
+Any agent that can read Markdown can use the folder. Automatic maintenance across sessions requires an environment that can load standing instructions. [AGENTS.md](AGENTS.md) is an optional entry point for environments that recognize it.
+
+## Rebuild or share
+
+Copy the whole `how-it-works/` folder, including its subfolders. Give it to a coding agent and ask it to build what the folder describes. No original source code, conversation history or special software is required to read it.
+
+This repository uses the convention on itself. Its [own description](how-it-works/README.md) explains how to recreate the authoring workflow from the two portable files alone.
