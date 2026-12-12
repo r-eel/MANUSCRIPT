@@ -2,7 +2,7 @@
 
 Draft 0.5
 
-How It Works is a set of rules for coding agents. The agent keeps a plain-English description of a product in a `how-it-works/` folder and updates it in the same commit as each code change. You can review a change by reading the description diff, and another agent can rebuild the product from the folder.
+How It Works is a set of rules for coding agents. The agent keeps a plain-English description of a product in a `how-it-works/` folder and updates it in the same commit as each code change. You can review a change by reading the description diff, and another agent can rebuild the product from the folder. An agent can also read the description on its own and check whether the product's rules contradict each other, without analyzing the code.
 
 Example diff after a request for per-habit reminder times:
 
@@ -23,6 +23,10 @@ Give your coding agent this prompt:
 
 After setup, request changes as usual. The agent updates the description without being asked.
 
+To check the whole description for contradictions at any time, ask:
+
+> Check how-it-works for consistency.
+
 ### What the agent does
 
 1. Finds the project root. If it is unclear, it asks.
@@ -42,13 +46,21 @@ To upgrade to a newer draft, the agent replaces `INSTRUCTIONS.md` with the new R
 - Ask a question about the product. No files should change.
 - Change a rule in a test copy. The next session should follow the new rule without changes to the setup.
 - Give a fresh agent only the `how-it-works/` folder and ask it to build the product. Differences in the result show where the description is incomplete.
+- In a test copy, add a rule that contradicts an existing one. A consistency check should find it and name both rules.
 - When reporting results, separate what was observed in a live session from what was only checked in files.
 
 ## Rules
 
 These rules are copied into each project as `how-it-works/INSTRUCTIONS.md`.
 
-The description should let someone understand what the product does, review a change without reading code, and rebuild the product from the folder alone.
+The description should let someone:
+
+- understand what the product does,
+- review a change without reading code,
+- rebuild the product from the folder alone,
+- check that the product's rules don't contradict each other.
+
+The last goal matters because conflicting rules produce software that works against itself, and those conflicts are often hard to find in code. Behavior can be spread across many files, and code shows what happens, not what was intended. The description puts every rule in one readable place, where conflicts can be found by reading.
 
 ### Folder structure
 
@@ -105,6 +117,28 @@ A deliberate exception applies within its scope. If a conflict remains and it ma
 
 When replacing a borrowed description, review the exceptions and rerun the affected checks. Don't change borrowed copies unless an update is requested. If you change one, keep the attribution and mark which parts are local changes.
 
+### Checking consistency
+
+A consistency check reads the description, not the code, and looks for rules that can't all be true at once. Look for:
+
+- Two rules that require different results in the same situation. Example: "All data stays on the device" and "Export emails the file to a coach."
+- Rules whose scopes overlap without saying which one wins, such as a rule for everywhere and a rule for one screen.
+- Different defaults or limits for the same thing in different files.
+- Examples that don't match their rule.
+- Features that affect each other where the description of either one doesn't mention the effect. Example: one section allows deleting a habit, and another shows a lifetime total of check-ins, but neither says whether the deleted habit's check-ins still count.
+- Rules that refer to something the description never defines.
+- Explicit requirements that an Implicit detail quietly works against.
+
+For each conflict, report:
+
+- the lines involved, with links,
+- a specific situation where they produce different results,
+- which rule wins under the conflict order in Borrowed descriptions, if one clearly does.
+
+Don't resolve a conflict between two Explicit requirements on your own. Ask the user. A conflict that the conflict order clearly settles can be fixed in the description, and the fix should be reported.
+
+A consistency check changes no files unless the user asks for fixes. Run one on the affected rules whenever you add or change a rule, and on the whole description when asked.
+
 ### Building from the description
 
 For a full build, read all description files, including nested folders. Apply each borrowed description where the main README says it applies. Then check the main user flows, the examples and the exceptions.
@@ -130,4 +164,4 @@ When the description and the code disagree:
 - If it's unclear, keep the edit and report the specific conflict.
 - Mark unfinished or untested work as such.
 
-Before finishing, check links, stale rules, examples and whether the diff is readable. A second pass with no new behavior should produce no edits.
+Before finishing, check links, stale rules, examples and whether the diff is readable. Check new or changed rules against related rules elsewhere in the description for conflicts. A second pass with no new behavior should produce no edits.
