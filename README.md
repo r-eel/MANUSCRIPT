@@ -89,6 +89,10 @@ Label each requirement, or group requirements under a heading, as Explicit or Im
 - **Explicit**: the user asked for it. Keep the precision they used. If they said "about a minute," don't write "60 seconds."
 - **Implicit**: the user didn't ask for it, but the current working product does it. Record the details that matter. If the user doesn't object, it stays, but that doesn't mean they approved it.
 
+Approving a plan the agent proposed makes only the decision to go ahead Explicit. The details in the plan stay Implicit unless the user specifies or confirms them individually.
+
+The labels record who made a decision. Neither label is better, and the ratio between them says nothing about quality. Don't record names or dates in the description. Version history shows who committed each line and when.
+
 When rebuilding, reproduce both. Use exact values where they were given, and don't invent values that weren't. If the user endorses an Implicit detail, change it to Explicit. Delete choices that have been replaced. Don't record bugs or abandoned attempts as requirements.
 
 ### Examples for ambiguous rules
