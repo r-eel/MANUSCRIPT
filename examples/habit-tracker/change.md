@@ -35,7 +35,7 @@ Add per-habit reminder times
 
 > The old Explicit rule promised a single combined reminder. The new request replaces that. I kept combining habits that are due at the same minute, which is how the build works now, and marked it Implicit because you didn't choose it. Should that be Explicit?
 
-The new request replaced an Explicit rule, so the agent followed the latest direction within its scope. The leftover choice of combining notifications came from the working result, not from the person, so it is labeled Implicit until they confirm it.
+The newest request wins, so the old Explicit rule is gone. Combining notifications is something the agent chose, not the person, so it's labeled Implicit until the person confirms they want it.
 
 ## A question afterwards
 

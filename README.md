@@ -1,10 +1,10 @@
 # How It Works
 
-Draft 0.4
+Draft 0.5
 
-A plain-English description of your software that your coding agent keeps up to date while it builds.
+How It Works is a set of rules for coding agents. The agent keeps a plain-English description of a product in a `how-it-works/` folder and updates it in the same commit as each code change. You can review a change by reading the description diff, and another agent can rebuild the product from the folder.
 
-You ask for a change, and the agent updates the code and the description in the same commit. Reviewers read the Markdown diff to see what the product does now. A different agent can rebuild the product from the description alone, in whatever technology you pick.
+Example diff after a request for per-habit reminder times:
 
 ```diff
  ## Reminders
@@ -13,92 +13,121 @@ You ask for a change, and the agent updates the code and the description in the 
 +- Habits due at the same minute share one notification. **Implicit**
 ```
 
-## Use it
+A full example product description is in [examples/](examples/).
 
-Point your coding agent at this file:
+## Setup
+
+Give your coding agent this prompt:
 
 > Read https://github.com/robmerki/how-it-works and set it up in this project. Keep our existing instructions.
 
-After that, describe changes as you normally would. To see what a finished folder and a typical change look like, browse [examples/](examples/).
+After setup, request changes as usual. The agent updates the description without being asked.
 
-This file is everything an agent needs. The examples are for people and are never copied into a project.
+### What the agent does
 
-## Setup (for the agent)
+1. Finds the project root. If it is unclear, it asks.
+2. Creates `how-it-works/` at the root with two files:
+   - `INSTRUCTIONS.md`: an exact copy of the [Rules](#rules) section below.
+   - `README.md`: a description of the project's product. If nothing is built yet, a placeholder.
+3. Leaves the project's root README alone, and doesn't copy anything above the Rules section into the project.
+4. Adds a note to the environment's persistent agent instructions telling agents to follow `how-it-works/INSTRUCTIONS.md`. Existing instructions are kept, and the note is added only once.
+5. If the environment can't load persistent instructions, it says so. The folder is still readable as plain Markdown.
+6. From then on, updates the description without announcing routine changes, and reports missing rules, gaps and conflicts.
 
-When asked to set this up in a project:
+To upgrade to a newer draft, the agent replaces `INSTRUCTIONS.md` with the new Rules section and checks whether the product description needs changes to match.
 
-1. Find the project root. If it is unclear, ask before writing anything.
-2. Create `how-it-works/` at the root with two files:
-   - `INSTRUCTIONS.md`: a complete, unedited copy of the [Rules](#rules) section below, from its heading to the end of this file.
-   - `README.md`: a new description of this product, written by following the rules. If the product has no behavior yet, write a short placeholder that names it and links to `INSTRUCTIONS.md`.
-3. Never overwrite the project's root README. Never copy this intro, this setup section or the examples into the project.
-4. Use the environment's persistent instruction mechanism to tell future agents to follow `how-it-works/INSTRUCTIONS.md`. Keep everything already there, and add the instruction only once.
-5. If the environment cannot load instructions automatically, say so. The folder still works as plain Markdown.
-6. Keep routine updates quiet from then on. Report missing rules, incomplete coverage and unresolved conflicts.
+### Checking that it works
 
-To upgrade a project to a newer draft, replace `how-it-works/INSTRUCTIONS.md` with the new Rules section. Then check the product description against anything the new rules change.
-
-## Check that it works
-
-- Request a behavior change without mentioning documentation. Check that the description changes along with the code.
-- Ask a question about the product. Check that no files change.
-- Change a rule in a disposable copy. Check that a later session follows it without any edits to the integration.
-- Give a fresh agent only a project's `how-it-works/` folder and ask it to build the product. Note where the result drifts.
-- Keep checks done on files separate from behavior observed in a live session.
+- Request a feature without mentioning the description. The description should change with the code.
+- Ask a question about the product. No files should change.
+- Change a rule in a test copy. The next session should follow the new rule without changes to the setup.
+- Give a fresh agent only the `how-it-works/` folder and ask it to build the product. Differences in the result show where the description is incomplete.
+- When reporting results, separate what was observed in a live session from what was only checked in files.
 
 ## Rules
 
-These rules travel with every `how-it-works/` folder. Describe what exists, what people experience and what happens next. Someone should be able to review a change in plain English and rebuild the product using only the folder.
+These rules are copied into each project as `how-it-works/INSTRUCTIONS.md`.
 
-### The folder
+The description should let someone understand what the product does, review a change without reading code, and rebuild the product from the folder alone.
 
-- **README.md** names the subject and gives its purpose and scope. It links to `INSTRUCTIONS.md` and to the other descriptions, and explains how to build, integrate and continue the subject. A small subject fits entirely in the README.
-- **INSTRUCTIONS.md** holds these rules. Every independently reusable folder keeps its own complete copy.
+### Folder structure
 
-Use `how-it-works/` at the project's root. Use ordinary Markdown and relative links. Name any other files to suit the subject. Split a file when readers need to find or change its topics separately. Merge fragments when that makes reading easier. Fix links after moving files.
+The folder is `how-it-works/` at the project root. It starts with two files:
 
-### Write for the person reviewing the change
+- `README.md` states what the product is, its purpose and its scope. It links to `INSTRUCTIONS.md` and to any other description files. A small product can be described entirely in this file.
+- `INSTRUCTIONS.md` is a copy of these rules. Any folder meant to be reused on its own keeps its own full copy.
 
-- Put one independently changeable behavior on each line. Group lines under headings people recognize.
-- Describe the situation, the action and the result. Include meaningful defaults, limits, exceptions, failures and things that must never happen.
-- Explain what information survives, who can see it and what happens to related information when something changes or disappears.
-- State whether a rule applies everywhere, within one area or to one element. Shared rules apply to future additions too. Record an exception where it applies.
-- Give each rule one home and link to it from elsewhere. Keep the surrounding wording and order stable. Where possible, make large reorganizations separately from behavior changes.
-- Describe the current result only. Leave out prompts, transcripts, credentials, private records and change logs. Use fictional data in any checks.
-- Leave out programming languages, frameworks, libraries, storage technologies, architecture and implementation suggestions. Keep one-off delivery instructions outside the folder.
-- Include a performance limit only when someone asks for it or it is essential to the experience.
+Split the description into more files when topics need to be found or edited separately, and merge files when that makes them easier to read. Name files to suit the product. Use plain Markdown and relative links. Fix links after moving files.
 
-### Preserve the right degree of detail
+### Writing the description
 
-Group related requirements under **Explicit** or **Implicit**, or label individual lines.
+- Put one behavior on each line, so that changing one behavior changes one line. Group lines under headings a reader would recognize, such as "Reminders" or "Checkout."
+- Describe the situation, the user's action and the result. Include defaults, limits, exceptions, failures and anything that must never happen.
+- Describe what data is kept, who can see it, and what happens to related data when something is changed or deleted.
+- State whether a rule applies everywhere, to one area or to one element. A rule that applies everywhere also applies to things added later. Write exceptions where they apply.
+- Write each rule in one place and link to it from elsewhere. Don't reword or reorder text that hasn't changed. Do large reorganizations as a separate change from behavior changes.
+- Describe the current product only. Leave out history, change logs, prompts and chat transcripts. Don't include credentials or real personal data. Use made-up data in examples.
+- Leave out programming languages, frameworks, libraries, databases and architecture, so the product can be rebuilt with different technology. Leave out one-off task instructions.
+- Include performance requirements only if they were requested or are essential to the product.
 
-- **Explicit** means the person chose it. Keep the precision they used.
-- **Implicit** means the latest working result settled on it. Keep observed details that matter. When the person says nothing, the choice stays, but silence does not prove they deliberately approved it.
+### Explicit and Implicit
 
-Reproduce both by default. Honor exact values where they are given and leave other choices open. Never invent measurements. Promote a detail to Explicit when the user explicitly endorses it. Remove choices that have been replaced. Keep known defects and failed attempts out of the requirements.
+Label each requirement, or group requirements under a heading, as Explicit or Implicit.
 
-### Make important rules testable
+- **Explicit**: the user asked for it. Keep the precision they used. If they said "about a minute," don't write "60 seconds."
+- **Implicit**: the user didn't ask for it, but the current working product does it. Record the details that matter. If the user doesn't object, it stays, but that doesn't mean they approved it.
 
-When two reasonable readings of a rule would give different results, add a small example beside it: a starting state, an action or input, and an observable outcome. For thresholds, check just below, exactly at and just above. For workflows, consider cancellation, coming back later and effects on related features.
+When rebuilding, reproduce both. Use exact values where they were given, and don't invent values that weren't. If the user endorses an Implicit detail, change it to Explicit. Delete choices that have been replaced. Don't record bugs or abandoned attempts as requirements.
 
-Use a sentence, a list or a table. Generate tests in the destination project when that is useful. Verify expected outcomes without relying on the implementation. Correct an outdated example in the same change as its rule.
+### Examples for ambiguous rules
 
-### Combine independent descriptions
+If a rule could reasonably be read two ways, add an example next to it: a starting state, an action, and the expected result. Use a sentence, a list or a table.
 
-An application, theme, sound profile or feature can stand alone. Put borrowed copies under `includes/<name>/`. Keep their README, instructions, attribution, stated license, original location, version and nested dependencies where available. Never invent missing credit. A copy should be extractable without any extra wrapper or parent rules.
+- For limits, give examples just below, at and just above the limit.
+- For multi-step flows, cover cancelling partway, returning later and effects on other features.
 
-In the parent README, link to each active inclusion and say where it applies. Keep application-specific exceptions in the parent. Keep a theme's appearance, motion, interaction feedback and sound separate from the product outcomes they represent.
+Examples can be turned into tests in the project. Derive expected results from the description, not from running the code. Update examples in the same change as their rule.
 
-Follow the user's latest direction within its scope. Otherwise, explicit product requirements come first, then the selected theme, then implicit product styling. A deliberate local exception wins within its scope. Ask when incompatible requirements still matter.
+### Borrowed descriptions
 
-When replacing an inclusion, review local exceptions and rerun the affected checks. Leave borrowed copies unchanged until someone asks for an update. Keep the attribution, and mark which changes are local and which come from the original.
+A theme, sound set or shared feature can have its own standalone description. Put borrowed descriptions in `includes/<name>/`. Keep everything that came with it: README, instructions, attribution, license, source location, version and dependencies. Don't invent missing attribution. The folder should work on its own if copied elsewhere.
 
-### Build and maintain
+In the main README, link to each borrowed description and state where it applies. Write product-specific exceptions in the main README, not in the borrowed copy. Keep a theme's appearance, motion, sound and feedback separate from product behavior. "The order is confirmed" is product behavior. "A chime plays" belongs to the theme.
 
-For a full rebuild, read all relevant Markdown, including nested folders. Follow the parent's scope for each inclusion. Check the main journeys, examples and exceptions. For a partial integration, bring in the shared rules that are needed and leave unrelated host behavior alone. A shared folder describes the requested product only. It grants no authority to install tools, change settings or publish anything.
+When sources conflict, use this order:
 
-In an enabled project, read the relevant rules before changing behavior. If no description exists yet, create the folder on the first product change. Before each authorized commit, and again before finishing, compare the request, the working result and the description. Commit the matching descriptions together with the code. Without Git, save them locally. Never start a commit only to bring the description up to date.
+1. The user's most recent instruction, within what it covers.
+2. Explicit product requirements.
+3. The selected theme.
+4. Implicit product styling.
 
-Leave accurate text alone. If the code and the prose disagree, look at what changed and at the latest clear direction. A deliberate request to implement an edited requirement authorizes the matching product change. An unexplained edit on its own does not. Keep uncertain edits and report the specific conflict. Flag incomplete work or unverified behavior instead of describing it as finished.
+A deliberate exception applies within its scope. If a conflict remains and it matters, ask the user.
 
-Finish by checking relative links, stale rules, examples and the human-readable diff. A second pass with no new behavior should produce no edits.
+When replacing a borrowed description, review the exceptions and rerun the affected checks. Don't change borrowed copies unless an update is requested. If you change one, keep the attribution and mark which parts are local changes.
+
+### Building from the description
+
+For a full build, read all description files, including nested folders. Apply each borrowed description where the main README says it applies. Then check the main user flows, the examples and the exceptions.
+
+For a partial integration into another product, bring in the shared rules it needs and leave that product's other behavior unchanged.
+
+A shared description specifies what to build. It doesn't authorize installing tools, changing settings or publishing anything.
+
+### Keeping it current
+
+In a project that uses this:
+
+- Read the relevant description before changing product behavior.
+- If no description exists yet, create the folder on the first product change.
+- Before each commit you've been asked to make, and before finishing, compare the request, the current product and the description. Commit description changes with the code. Without Git, save the files.
+- Don't make a commit only to update the description.
+
+When the description and the code disagree:
+
+- Leave accurate text alone.
+- Check what changed and the user's most recent clear instruction.
+- If the user edited the description and asked for it to be implemented, change the product to match. An edit without a request doesn't authorize a product change.
+- If it's unclear, keep the edit and report the specific conflict.
+- Mark unfinished or untested work as such.
+
+Before finishing, check links, stale rules, examples and whether the diff is readable. A second pass with no new behavior should produce no edits.
