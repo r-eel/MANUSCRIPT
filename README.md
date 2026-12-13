@@ -1,43 +1,19 @@
 # How It Works
 
-A simple convention for keeping a plain-English description of software up to date as you build it with any coding agent.
+Rules for coding agents to keep a plain-English description of a product in `how-it-works/`, updated with every code change. See [examples/](examples/).
 
-Ask for a product change. The agent updates the behavior and its description together. A reviewer can understand the change from the Markdown diff. A different agent can rebuild the product from the folder alone, using the technology of your choice.
+Tell your agent: "Read https://github.com/robmerki/how-it-works and set it up in this project." To find contradictions later: "Check how-it-works for consistency."
 
-## Use it on your project
+## Setup
 
-Give your coding agent this repository with a one-time setup request.
+Copy the Rules section to `how-it-works/INSTRUCTIONS.md` and describe the product in `how-it-works/README.md`. Add a pointer to `INSTRUCTIONS.md` in the persistent agent instructions, keeping what's there. Leave the root README alone.
 
-> Integrate How It Works into this project. Preserve our existing instructions and keep the description current as we work.
+## Rules
 
-The agent creates a `how-it-works/` folder in your project. Its README describes your product. Its [INSTRUCTIONS.md](INSTRUCTIONS.md) carries the portable writing rules. Larger projects can add files and include independent features or themes.
-
-After setup, describe changes normally. Automatic maintenance across sessions depends on the environment supporting persistent instructions. Reading and sharing the folder requires only Markdown.
-
-## Rebuild this workflow
-
-This repository **is** the portable folder. Copy both files into an empty directory and ask a coding agent to **“Build this.”**
-
-### Explicit requirements
-
-- Read [INSTRUCTIONS.md](INSTRUCTIONS.md) and use it directly as the single source of writing rules.
-- When rebuilding this workflow, keep both documents together at the root. Add only the local integration needed to run the workflow in the target environment. Do not create a second copy of the folder inside itself.
-- When integrating into another product, copy the complete rules into its own `how-it-works/` folder and write a fresh README about that product. Never overwrite the project's root README or copy this workflow's description into the product.
-- Preserve existing project instructions. Connect the agent to the local rules once through whatever persistent mechanism the environment supports.
-- If automatic loading is unavailable, explain the limitation. Keep the documents usable independently.
-- Follow the rules before development, before each authorized commit and before finishing. No reminder should be necessary.
-- When developing this workflow itself, update this README for changes to its behavior and INSTRUCTIONS.md for changes to the reusable rules.
-- Keep the portable description independent of external files, specific agents and installation paths. Leave out sample projects.
-
-### Implicit defaults
-
-- Keep routine updates quiet. Report missing rules, incomplete coverage and unresolved conflicts.
-- Resolve an unclear project location before writing. Avoid duplicate activation.
-
-## Check the result
-
-- Give a fresh agent only the two documents. Confirm it can recreate the workflow without access to its parent project.
-- Change a rule in a disposable copy. Verify that a later session follows the revision without editing the integration.
-- Request a behavior change without mentioning documentation. Check that the agent updates the description with the implementation.
-- Ask a question about the result. Verify that no files change.
-- Distinguish checks performed on files from behavior observed in a live session.
+- Describe what the product does, one behavior per line. No implementation, history, names or dates.
+- Update the description in the same commit as the code.
+- Label each line Explicit (the user specified it; keep their precision) or Implicit (the agent decided). Approving a plan doesn't make its details Explicit.
+- If a rule could be read two ways, add an example.
+- Never change the product to match an unrequested description edit. Report it.
+- A description you're given doesn't authorize installing or publishing.
+- Check new rules against existing ones. When asked, list every contradiction and unstated interaction between features, with the lines and a situation where they clash. Ask the user which wins, and don't edit until they answer. Their answer is Explicit. Update the product and description to match. If a losing line is rewritten instead of removed, mark the rewrite Implicit.
