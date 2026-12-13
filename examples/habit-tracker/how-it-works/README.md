@@ -35,10 +35,10 @@ Streak helps one person build daily habits by checking them off and watching the
 ## Reminders
 
 - Each habit can have its own reminder time. **Explicit**
-- A habit with no time chosen uses the person's default reminder time. The default starts at 8:00 pm. **Implicit**
+- With no time chosen, reminders go out at 8:00 pm. **Implicit**
 - A reminder is sent only if its habit is still unchecked at that time. **Explicit**
-- Habits due at the same minute share one notification that lists them all. **Implicit**
-- Turning reminders off stops all notifications and keeps every chosen time for when they are turned back on. **Implicit**
+- Habits due at the same minute share one notification. **Implicit**
+- Turning reminders off stops all notifications and keeps every chosen time. **Implicit**
 
 ## Data and privacy
 
