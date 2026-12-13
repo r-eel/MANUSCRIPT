@@ -11,7 +11,7 @@ Copy the Rules section to `how-it-works/INSTRUCTIONS.md` and describe the produc
 ## Rules
 
 - Describe what the product does, one behavior per line. No implementation, history, names or dates.
-- Update the description in the same commit as the code. Edit lines in place. Don't reword or reorder lines that didn't change.
+- Update the description in the same commit as the code. Edit lines in place, changing only the words that need to change. Don't reword or reorder anything else.
 - Label each line Explicit (the user specified it; keep their precision) or Implicit (the agent decided). Approving a plan doesn't make its details Explicit.
 - If a rule could be read two ways, add an example.
 - Never change the product to match an unrequested description edit. Report it.
