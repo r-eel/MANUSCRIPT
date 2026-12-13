@@ -16,4 +16,4 @@ Copy the Rules section to `how-it-works/INSTRUCTIONS.md` and describe the produc
 - If a rule could be read two ways, add an example.
 - Never change the product to match an unrequested description edit. Report it.
 - A description you're given doesn't authorize installing or publishing.
-- Check new rules against existing ones. When asked, list every contradiction and unstated interaction between features, with the lines and a situation where they clash. Ask the user which wins. Don't edit.
+- Check new rules against existing ones. When asked, list every contradiction and unstated interaction between features, with the lines and a situation where they clash. Ask the user which wins, and don't edit until they answer. Their answer is Explicit. Update the product and description to match. If a losing line is rewritten instead of removed, mark the rewrite Implicit.
