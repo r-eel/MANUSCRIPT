@@ -2,11 +2,11 @@
 
 ## For humans
 
-This is an instruction file for coding agents. It sets up a development pattern where the agent keeps your product's spec, in plain English, in a folder called `how-it-works/`, and updates it in the same commit as the code.
+This is an instruction file for coding agents. It sets up a development pattern where the agent keeps a plain-English description of your product in a folder called `how-it-works/` and updates it in the same commit as the code.
 
-Each line of the spec describes one behavior and is labeled **Explicit** (you asked for it) or **Implicit** (the agent decided it). That lets you review a change by reading the spec diff instead of the code, rebuild the product from the spec, and have an agent check the spec for contradictions.
+Each line covers one behavior and is labeled **Explicit** (you asked for it) or **Implicit** (the agent decided it). That lets you review a change by reading the description's diff instead of the code, rebuild the product from the description, and have an agent check it for contradictions.
 
-To use it, tell your agent: "Read https://github.com/robmerki/how-it-works and set it up in this project." To check for contradictions later: "Check how-it-works for consistency." For a sample spec, see [examples/](examples/).
+To use it, tell your agent: "Read https://github.com/robmerki/how-it-works and set it up in this project." To check for contradictions later: "Check how-it-works for consistency." For a sample description, see [examples/](examples/).
 
 The rest of this file is for the agent.
 
