@@ -36,8 +36,8 @@ Streak helps one person build daily habits by checking them off and watching the
 
 - Each habit can have its own reminder time. **Explicit**
 - With no time chosen, reminders go out at 8:00 pm. **Implicit**
-- A reminder is sent only if its habit is still unchecked at that time. **Explicit**
 - Habits due at the same minute share one notification. **Implicit**
+- A reminder is sent only if its habit is still unchecked at that time. **Explicit**
 - Turning reminders off stops all notifications and keeps every chosen time. **Implicit**
 
 ## Data and privacy

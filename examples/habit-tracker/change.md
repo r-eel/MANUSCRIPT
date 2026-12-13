@@ -18,9 +18,9 @@ The code diff is large. The description diff changes three lines in place:
 -- One reminder time applies to all habits. **Explicit**
 +- Each habit can have its own reminder time. **Explicit**
  - With no time chosen, reminders go out at 8:00 pm. **Implicit**
- - A reminder is sent only if its habit is still unchecked at that time. **Explicit**
 -- All unchecked habits share one notification. **Explicit**
 +- Habits due at the same minute share one notification. **Implicit**
+ - A reminder is sent only if its habit is still unchecked at that time. **Explicit**
 -- Turning reminders off stops all notifications and keeps the chosen time. **Implicit**
 +- Turning reminders off stops all notifications and keeps every chosen time. **Implicit**
 ```
