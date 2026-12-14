@@ -17,12 +17,12 @@ The code diff is large. The manuscript diff changes three lines in place:
 ```diff
  ## Reminders
 
--- One reminder time applies to all habits. (Maya)
-+- Each habit can have its own reminder time. (Maya)
+-- One reminder time applies to all habits. (maya@example.com)
++- Each habit can have its own reminder time. (maya@example.com)
    - With no time chosen, reminders go out at 8:00 pm. (Claude Fable 5.2)
--  - All unchecked habits share one notification. (Maya)
+-  - All unchecked habits share one notification. (maya@example.com)
 +  - Habits due at the same minute share one notification. (Claude Fable 5.2)
- - A reminder is sent only if its habit is still unchecked at that time. (Maya)
+ - A reminder is sent only if its habit is still unchecked at that time. (maya@example.com)
 -- Turning reminders off stops all notifications and keeps the chosen time. (Claude Fable 5.2)
 +- Turning reminders off stops all notifications and keeps every chosen time. (Claude Fable 5.2)
 ```

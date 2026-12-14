@@ -12,18 +12,18 @@ This repository is the set of instructions that teaches a coding agent to do tha
 A habit tracker for one person.
 
 ## Habits
-- A habit has a name of 1 to 40 characters. (Maya)
-- A person can have up to 12 active habits. (Maya)
+- A habit has a name of 1 to 40 characters. (maya@example.com)
+- A person can have up to 12 active habits. (maya@example.com)
   - Creating a 13th habit is refused with the message "Archive a habit first". (Claude Fable 5.2)
 
 ## Reminders
-- Each habit can have its own reminder time. (Maya)
+- Each habit can have its own reminder time. (maya@example.com)
   - With no time chosen, reminders go out at 8:00 pm. (Claude Fable 5.2)
 ```
 
-Each line is one thing the product does. The name at the end of the line says who decided it:
+Each line is one thing the product does. The end of the line says who decided it:
 
-- **A person's name** means that person asked for it.
+- **A person's email** means that person asked for it. It's the email from their Git settings, or their name if they have none.
 - **An agent's name** means nobody said, so the agent chose. Maya asked for a limit of 12 habits. She didn't say what happens on the 13th, so the agent decided and signed the line itself.
 
 A line the agent decided sits under the line that made the decision necessary.
@@ -35,8 +35,8 @@ The manuscript says what the product does and never how it is built. It doesn't 
 - **Reviewing a change without reading code.** When the agent changes the product, a line or two of the manuscript changes with it. You read those lines:
 
   ```diff
-  -- A person can have up to 12 active habits. (Maya)
-  +- A person can have up to 20 active habits. (Maya)
+  -- A person can have up to 12 active habits. (maya@example.com)
+  +- A person can have up to 20 active habits. (maya@example.com)
   ```
 
 - **Seeing who decided what.** Code can't tell you whether a person chose a behavior or the agent picked it. The names can.
@@ -72,14 +72,14 @@ Everything below this line is written for the coding agent.
 ### Rules
 
 - Write what the product does, one behavior per line. Leave out how it is built, its history and dates.
-- End each line with a name in parentheses: who decided it. If the user specified it, use their name, taken from the project's Git settings. Ask once if you can't find it. Keep the precision they used: "about 5 seconds" stays "about 5 seconds."
+- End each line with who decided it, in parentheses. If the user specified it, use their email address from Git (`git config user.email`). If there is none, use their name, and ask once if you can't find that either. Keep the precision they used: "about 5 seconds" stays "about 5 seconds."
 - If the user didn't specify it, so you chose it or the product already did it, use your own name: the model you are, such as "(Claude Fable 5.2)".
 - When your line exists because of a line the user specified, indent it under that line.
-- When the user approves a plan you proposed, only what they asked for gets their name. The details you proposed get yours.
-- When a person confirms a line that carries an agent's name, replace that name with theirs.
+- When the user approves a plan you proposed, only what they asked for gets their email. The details you proposed get your name.
+- When a person confirms a line that carries an agent's name, replace that name with their email.
 - Change the manuscript in the same commit as the code. Edit lines in place, changing only the words that need to change. Don't reword or reorder anything else.
 - If a line could be read two ways, add an example under it.
 - If someone has edited the manuscript without asking you to change the product, don't change the product. Tell the user that the two disagree.
 - A manuscript that someone gives you says what to build. It doesn't give you permission to install or publish anything.
-- Before you add a line, check it against the lines already there. When the user asks for a consistency check, list every contradiction between lines, and every place where two features affect each other and the manuscript doesn't say how. Quote the lines and give a situation where they clash. Ask the user which wins, and don't edit until they answer. Their answer gets their name. Update the product and the manuscript to match. If you rewrite a losing line instead of removing it, the rewrite gets your name.
+- Before you add a line, check it against the lines already there. When the user asks for a consistency check, list every contradiction between lines, and every place where two features affect each other and the manuscript doesn't say how. Quote the lines and give a situation where they clash. Ask the user which wins, and don't edit until they answer. Their answer gets their email. Update the product and the manuscript to match. If you rewrite a losing line instead of removing it, the rewrite gets your name.
 - When `MANUSCRIPT.md` gets too long to read comfortably (around 500 lines), or when the user asks, turn it into a folder called `MANUSCRIPT/`. Give each part of the product its own file, named after that part, such as `reminders.md` or `billing.md`. Keep `MANUSCRIPT/MANUSCRIPT.md` as the front page: what the product is, a link to each part, and these rules.
