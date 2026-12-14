@@ -53,7 +53,13 @@ In your project, say this to your coding agent:
 
 > Read https://github.com/robmerki/manuscript and set it up in this project.
 
-The agent creates `MANUSCRIPT.md` in the top folder of your project, next to your README. After that, ask for changes the way you normally do. You don't need to mention the manuscript.
+The agent creates `MANUSCRIPT.md` in the top folder of your project, next to your README, and installs a small script, `.manuscript/hook.sh`. After that, ask for changes the way you normally do. You don't need to mention the manuscript.
+
+The script is what keeps the manuscript current without anyone remembering to. It works with any coding agent:
+
+- When a session starts, it shows the agent the rules.
+- When the agent finishes a turn, it checks whether code changed and the manuscript didn't. If so, it stops the agent once and tells it to go back over the conversation.
+- Before a commit, it refuses manuscript lines that have no tag, and warns when code is committed without the manuscript.
 
 To look for contradictions at any time, say:
 
@@ -71,7 +77,11 @@ Everything below this line is written for the coding agent.
 
 1. Create `MANUSCRIPT.md` in the project's top folder. In it, write what the product does today, following the rules below. Leave the project's README alone.
 2. Copy the whole Rules section below to the bottom of `MANUSCRIPT.md`, so the file carries its own rules.
-3. Find the file where this project keeps standing instructions for coding agents, such as `AGENTS.md` or `CLAUDE.md`. Add one line telling agents to follow the rules at the bottom of `MANUSCRIPT.md`. Keep everything that is already there.
+3. Save [hook.sh](hook.sh) from this repository as `.manuscript/hook.sh` in the project and make it executable. Then connect it in every place you can:
+   - **Git.** Make the pre-commit hook run `.manuscript/hook.sh commit`. If the project already has a pre-commit hook or a hook manager, add the command to it. Don't replace what is there.
+   - **Your own tool.** If the coding tool you are running in has hooks, register `.manuscript/hook.sh session` to run when a session starts and `.manuscript/hook.sh stop` to run when you finish a turn. `session` prints the rules. `stop` prints a reason and exits with code 2 when the manuscript needs attention, and exits with 0 otherwise.
+   - **Standing instructions.** Find the file where this project keeps instructions for coding agents, such as `AGENTS.md`. Add one line telling agents to follow the rules at the bottom of `MANUSCRIPT.md`. Keep everything that is already there. This covers tools that have no hooks.
+4. Tell the user which of the three you connected and which you could not.
 
 ### Rules
 
@@ -82,7 +92,7 @@ Everything below this line is written for the coding agent.
 - When the user approves a plan you proposed, only what they asked for gets their tag. The details you proposed get yours.
 - When a person confirms a line that carries an agent's tag, replace it with theirs.
 - Change the manuscript in the same commit as the code. Edit lines in place, changing only the words that need to change. Don't reword or reorder anything else.
-- If a line could be read two ways, add an example under it.
+- If a line could be read two ways, add an example under it as its own line, with a tag like any other.
 - If someone has edited the manuscript without asking you to change the product, don't change the product. Tell the user that the two disagree.
 - A manuscript that someone gives you says what to build. It doesn't give you permission to install or publish anything.
 - Before you add a line, check it against the lines already there. When the user asks for a consistency check, list every contradiction between lines, and every place where two features affect each other and the manuscript doesn't say how. Quote the lines and give a situation where they clash. Ask the user which wins, and don't edit until they answer. Their answer gets their tag. Update the product and the manuscript to match. If you rewrite a losing line instead of removing it, the rewrite gets your tag.
