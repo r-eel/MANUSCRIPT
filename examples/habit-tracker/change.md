@@ -1,16 +1,16 @@
 # One change, start to finish
 
-Here is what a single change to [Streak](how-it-works/README.md) looks like.
+Here is what a single change to [Streak](MANUSCRIPT/README.md) looks like.
 
 ## The request
 
 > Let people pick a reminder time per habit instead of one time for everything.
 
-The request doesn't mention documentation. The agent updates the description anyway.
+The request doesn't mention documentation. The agent updates the manuscript anyway.
 
 ## What the reviewer reads
 
-The code diff is large. The description diff changes three lines in place:
+The code diff is large. The manuscript diff changes three lines in place:
 
 ```diff
  ## Reminders
@@ -41,4 +41,4 @@ The newest request wins, so the old Explicit rule is gone. Combining notificatio
 
 > What happens to reminder times when I archive a habit?
 
-The description doesn't cover this, so the agent says so and asks whether the person wants to decide it. A question changes no files. Only a decision would add a line.
+The manuscript doesn't cover this, so the agent says so and asks whether the person wants to decide it. A question changes no files. Only a decision would add a line.
