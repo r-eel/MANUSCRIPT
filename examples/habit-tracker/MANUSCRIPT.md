@@ -1,6 +1,6 @@
 # Streak
 
-Streak helps one person build daily habits by checking them off and watching their streaks grow. Everything below describes the current product. The rules for maintaining this folder are in [INSTRUCTIONS.md](INSTRUCTIONS.md).
+Streak helps one person build daily habits by checking them off and watching their streaks grow.
 
 ## Habits
 
@@ -45,3 +45,7 @@ Streak helps one person build daily habits by checking them off and watching the
 - All data stays on the person's device and is never shared. **Explicit**
 - Export produces one file that lists every habit, including archived ones, with all of its check-in dates. **Explicit**
 - Exporting never changes or removes data. **Implicit**
+
+## Rules
+
+In a real project, a copy of the [Rules](../../README.md#rules) goes here.

@@ -1,6 +1,6 @@
 # One change, start to finish
 
-Here is what a single change to [Streak](MANUSCRIPT/README.md) looks like.
+Here is what a single change to [Streak](MANUSCRIPT.md) looks like.
 
 ## The request
 

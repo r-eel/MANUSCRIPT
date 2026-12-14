@@ -1,8 +1,8 @@
 # Examples
 
-These show people what the rules produce. They are fictional, they are not part of the rules, and agents should never copy them into a project.
+These show what the rules produce. They are made up, and agents should never copy them into a project.
 
-- [habit-tracker/MANUSCRIPT/README.md](habit-tracker/MANUSCRIPT/README.md): a finished manuscript of a small app. It shows one behavior per line, Explicit and Implicit labels, limits, failures, what happens to data, and a threshold example table.
-- [habit-tracker/change.md](habit-tracker/change.md): one change from request to commit. It shows the Markdown diff a reviewer reads, a conflict the agent reported, and a question that changes no files.
+- [habit-tracker/MANUSCRIPT.md](habit-tracker/MANUSCRIPT.md): the full manuscript of a small habit-tracking app called Streak.
+- [habit-tracker/change.md](habit-tracker/change.md): one change to Streak from request to commit, with the diff a reviewer reads.
 
-A real `MANUSCRIPT/` folder also contains `INSTRUCTIONS.md`, a copy of the [Rules](../README.md#rules). The examples leave it out so that copy can't fall out of date.
+In a real project, the bottom of `MANUSCRIPT.md` also holds a copy of the [Rules](../README.md#rules). The example leaves the copy out so it can't fall out of date.
