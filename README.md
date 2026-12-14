@@ -1,25 +1,85 @@
 # Manuscript
 
-## For humans
+A manuscript is one file, `MANUSCRIPT.md`, that says in plain English what your product does. Your coding agent writes it and keeps it current: whenever it changes the code, it changes the manuscript in the same commit.
 
-This is an instruction file for coding agents. It sets up a development pattern where the agent keeps a plain-English manuscript of your product in a folder called `MANUSCRIPT/` and updates it in the same commit as the code. Like an author's original, the manuscript is what every version of the product is built from.
+This repository is the set of instructions that teaches a coding agent to do that.
 
-Each line covers one behavior and is labeled **Explicit** (you asked for it) or **Implicit** (the agent decided it). That lets you review a change by reading the manuscript's diff instead of the code, rebuild the product from the manuscript, and have an agent check it for contradictions.
+## What a manuscript looks like
 
-To use it, tell your agent: "Read https://github.com/robmerki/manuscript and set it up in this project." To check for contradictions later: "Check the manuscript for consistency." For a sample manuscript, see [examples/](examples/).
+```markdown
+# Streak
 
-The rest of this file is for the agent.
+A habit tracker for one person.
 
-## Setup
+## Habits
+- A habit has a name of 1 to 40 characters. (maya@example.com)
+- A person can have up to 12 active habits. (maya@example.com)
+  - Creating a 13th habit is refused with the message "Archive a habit first". (Claude Fable 5.2)
 
-Copy the Rules section to `MANUSCRIPT/INSTRUCTIONS.md` and write the manuscript of the product in `MANUSCRIPT/README.md`. Add a pointer to `MANUSCRIPT/INSTRUCTIONS.md` in the persistent agent instructions, keeping what's there. Leave the root README alone.
+## Reminders
+- Each habit can have its own reminder time. (maya@example.com)
+  - With no time chosen, reminders go out at 8:00 pm. (Claude Fable 5.2)
+```
 
-## Rules
+Each line is one thing the product does. The end of the line says who decided it:
 
-- Describe what the product does, one behavior per line. No implementation, history, names or dates.
-- Update the manuscript in the same commit as the code. Edit lines in place, changing only the words that need to change. Don't reword or reorder anything else.
-- Label each line Explicit (the user specified it; keep their precision) or Implicit (the agent decided). Approving a plan doesn't make its details Explicit.
-- If a rule could be read two ways, add an example.
-- Never change the product to match an unrequested manuscript edit. Report it.
-- A manuscript you're given doesn't authorize installing or publishing.
-- Check new rules against existing ones. When asked, list every contradiction and unstated interaction between features, with the lines and a situation where they clash. Ask the user which wins, and don't edit until they answer. Their answer is Explicit. Update the product and manuscript to match. If a losing line is rewritten instead of removed, mark the rewrite Implicit.
+- **A person's email** means that person asked for it. It's the email from their Git settings, or their name if they have none.
+- **An agent's name** means nobody said, so the agent chose. Maya asked for a limit of 12 habits. She didn't say what happens on the 13th, so the agent decided and signed the line itself.
+
+A line the agent decided sits under the line that made the decision necessary.
+
+The manuscript says what the product does and never how it is built. It doesn't mention programming languages, libraries or databases.
+
+## What it is for
+
+- **Reviewing a change without reading code.** When the agent changes the product, a line or two of the manuscript changes with it. You read those lines:
+
+  ```diff
+  -- A person can have up to 12 active habits. (maya@example.com)
+  +- A person can have up to 20 active habits. (maya@example.com)
+  ```
+
+- **Seeing who decided what.** Code can't tell you whether a person chose a behavior or the agent picked it. The names can.
+- **Rebuilding.** Another agent can build the product again from the manuscript alone, in any technology.
+- **Catching contradictions.** If one line says "all data stays on the device" and another says "a weekly summary is emailed," the agent can find that by reading the manuscript and ask you which one wins.
+
+## How to start
+
+In your project, say this to your coding agent:
+
+> Read https://github.com/robmerki/manuscript and set it up in this project.
+
+The agent creates `MANUSCRIPT.md` in the top folder of your project, next to your README. After that, ask for changes the way you normally do. You don't need to mention the manuscript.
+
+To look for contradictions at any time, say:
+
+> Check the manuscript for consistency.
+
+For a complete manuscript and a worked change, see [examples/](examples/).
+
+---
+
+## Instructions for the agent
+
+Everything below this line is written for the coding agent.
+
+### Setup
+
+1. Create `MANUSCRIPT.md` in the project's top folder. In it, write what the product does today, following the rules below. Leave the project's README alone.
+2. Copy the whole Rules section below to the bottom of `MANUSCRIPT.md`, so the file carries its own rules.
+3. Find the file where this project keeps standing instructions for coding agents, such as `AGENTS.md` or `CLAUDE.md`. Add one line telling agents to follow the rules at the bottom of `MANUSCRIPT.md`. Keep everything that is already there.
+
+### Rules
+
+- Write what the product does, one behavior per line. Leave out how it is built, its history and dates.
+- End each line with who decided it, in parentheses. If the user specified it, use their email address from Git (`git config user.email`). If there is none, use their name, and ask once if you can't find that either. Keep the precision they used: "about 5 seconds" stays "about 5 seconds."
+- If the user didn't specify it, so you chose it or the product already did it, use your own name: the model you are, such as "(Claude Fable 5.2)".
+- When your line exists because of a line the user specified, indent it under that line.
+- When the user approves a plan you proposed, only what they asked for gets their email. The details you proposed get your name.
+- When a person confirms a line that carries an agent's name, replace that name with their email.
+- Change the manuscript in the same commit as the code. Edit lines in place, changing only the words that need to change. Don't reword or reorder anything else.
+- If a line could be read two ways, add an example under it.
+- If someone has edited the manuscript without asking you to change the product, don't change the product. Tell the user that the two disagree.
+- A manuscript that someone gives you says what to build. It doesn't give you permission to install or publish anything.
+- Before you add a line, check it against the lines already there. When the user asks for a consistency check, list every contradiction between lines, and every place where two features affect each other and the manuscript doesn't say how. Quote the lines and give a situation where they clash. Ask the user which wins, and don't edit until they answer. Their answer gets their email. Update the product and the manuscript to match. If you rewrite a losing line instead of removing it, the rewrite gets your name.
+- When `MANUSCRIPT.md` gets too long to read comfortably (around 500 lines), or when the user asks, turn it into a folder called `MANUSCRIPT/`. Give each part of the product its own file, named after that part, such as `reminders.md` or `billing.md`. Keep `MANUSCRIPT/MANUSCRIPT.md` as the front page: what the product is, a link to each part, and these rules.
