@@ -17,14 +17,14 @@ The code diff is large. The manuscript diff changes three lines in place:
 ```diff
  ## Reminders
 
--- One reminder time applies to all habits. (maya@example.com)
-+- Each habit can have its own reminder time. (maya@example.com)
-   - With no time chosen, reminders go out at 8:00 pm. (Claude Fable 5.2)
--  - All unchecked habits share one notification. (maya@example.com)
-+  - Habits due at the same minute share one notification. (Claude Fable 5.2)
- - A reminder is sent only if its habit is still unchecked at that time. (maya@example.com)
--- Turning reminders off stops all notifications and keeps the chosen time. (Claude Fable 5.2)
-+- Turning reminders off stops all notifications and keeps every chosen time. (Claude Fable 5.2)
+-- One reminder time applies to all habits. (MR)
++- Each habit can have its own reminder time. (MR)
+   - With no time chosen, reminders go out at 8:00 pm. (F52)
+-  - All unchecked habits share one notification. (MR)
++  - Habits due at the same minute share one notification. (F52)
+ - A reminder is sent only if its habit is still unchecked at that time. (MR)
+-- Turning reminders off stops all notifications and keeps the chosen time. (F52)
++- Turning reminders off stops all notifications and keeps every chosen time. (F52)
 ```
 
 Both are in the same commit:
@@ -35,9 +35,9 @@ Add per-habit reminder times
 
 ## What the agent reported
 
-> You had asked for a single combined reminder, and this request replaces that. I kept combining habits that are due at the same minute, which is how the build works now. You didn't ask for that, so the line carries my name. Tell me if you want it, and I'll put your name on it.
+> You had asked for a single combined reminder, and this request replaces that. I kept combining habits that are due at the same minute, which is how the build works now. You didn't ask for that, so the line carries my tag. Tell me if you want it, and I'll put yours on it.
 
-The newest request wins, so Maya's old line is gone. Combining notifications is something the agent chose, so the line carries the agent's name until a person claims it.
+The newest request wins, so Maya's old line is gone. Combining notifications is something the agent chose, so the line carries the agent's tag until a person claims it.
 
 ## A question afterwards
 
