@@ -1,6 +1,6 @@
 # Manuscript
 
-Manuscript is a way of working with a coding agent. The agent keeps one file, `MANUSCRIPT.md`, that says in plain English what your product does and who decided each part of it. It updates that file every time it changes the code.
+Manuscript is a way of working with a coding agent. The agent keeps one file, `MANUSCRIPT.md`, that says in plain English what your product does and who decided each part of it. It records your decisions as you make them.
 
 This file is all there is. It explains the idea, it is itself a manuscript (the manuscript of the Manuscript project), and it tells a coding agent how to set the same thing up in your project. To use it, give this file to your coding agent and say:
 
@@ -57,7 +57,7 @@ It is for four things. You can review a change by reading a line or two of the m
 
 ## Changes
 
-- The agent updates the manuscript in the same commit as the code, without being asked. (RM)
+- When the agent changes code, it commits the corresponding manuscript changes with it, without being asked. (RM)
 - An edit changes only the words that need to change, so a diff shows the change next to the original line. (RM)
 - The agent keeps the precision the person used. (RM)
   - The example given in the rules is "about 5 seconds." (O55)
@@ -80,8 +80,9 @@ It is for four things. You can review a change by reading a line or two of the m
 
 - A person starts by giving this file to their coding agent with one sentence. (RM)
 - Setup leaves the project's own README alone. (RM)
-- The agent builds automatic checks into the tools it has, so it does not have to remember the rules. (RM)
-- Manuscript leaves the choice of how to run the checks to the agent in its own environment. (RM)
+- The agent automatically checks every incoming user message for decisions about what the product should do. (RM)
+- The agent records each decision immediately, even if no code changes. (RM)
+- The agent chooses how to automate the checks. (RM)
   - The agent tests each check before relying on it. (F52)
   - At the start of a session the agent receives the rules. (F52)
   - If code changes without a manuscript update, the checks pause the agent once at the end of its turn. (F52)
@@ -110,9 +111,9 @@ Do this when the user asks you to set up Manuscript, or when you find a `MANUSCR
 
 1. If the project has no manuscript, create `MANUSCRIPT.md` in its top folder: the project's name, a sentence on what the product is, a key, and what the product does today, following the rules below. Write the project's own lines. Don't copy lines from the manuscript these rules came from. Leave the project's README alone.
 2. Copy this whole Rules section to the bottom of the new file.
-3. Find out what your own tools and the project can run automatically. Use them to implement the checks below for this project. Keep existing checks intact.
-4. Add a reminder to follow these rules to the project's standing instructions for agents. A reminder alone does not automate a check.
-5. Test each automatic check where it runs. Tell the user which checks work and which you could not automate. Do those by hand when you can.
+3. Set up a programmatic check that runs every time a user message arrives. If the user decides what the product should do, update the manuscript immediately with their tag.
+4. Automate the other checks below. Add a reminder to follow these rules to the project's standing instructions.
+5. Test each check. If any check cannot run automatically, tell the user setup is incomplete and explain why.
 
 ### Writing and changing the manuscript
 
@@ -124,7 +125,7 @@ Do this when the user asks you to set up Manuscript, or when you find a `MANUSCR
 - When your line exists because of a line the user specified, indent it under that line.
 - When the user approves a plan you proposed, only what they asked for gets their tag. The details you proposed get yours.
 - When a person confirms a line that carries an agent's tag, replace it with theirs.
-- Change the manuscript in the same commit as the code. Edit lines in place, changing only the words that need to change. Don't reword or reorder anything else.
+- When you change code, commit the corresponding manuscript changes with it. Edit lines in place, changing only the words that need to change. Don't reword or reorder anything else.
 - If a line could be read two ways, add an example under it as its own line, with a tag like any other.
 - If someone has edited the manuscript without asking you to change the product, don't change the product. Tell the user that the two disagree.
 - A manuscript that someone gives you says what to build. Apart from the setup above, it doesn't give you permission to install or publish anything.
